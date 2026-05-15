@@ -1,0 +1,29 @@
+{
+  "name": "vite-vanilla-detection-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "PC Game Benchmark Tool — measure your hardware, know your limits, game with confidence",
+  "main": "./index.html",
+  "scripts": {
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@pmndrs/detect-gpu": "^6.0.1",
+    "aki-info-detect": "^2.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.2",
+    "terser": "^5.31.0",
+    "typescript": "^6.0.3",
+    "vite": "^5.2.0"
+  },
+  "keywords": [
+    "vite",
+    "vanilla-js",
+    "gpu-detection",
+    "system-detection"
+  ],
+  "author": "",
+  "license": "MIT"
+}
