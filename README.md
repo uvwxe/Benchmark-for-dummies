@@ -1,48 +1,55 @@
 # BenchForge
 
-A browser-based PC benchmark that tests your GPU, CPU, RAM, and storage — no downloads, no installs. Just open a browser and run.
+A browser-based PC benchmark that puts your hardware through its paces — GPU, CPU, RAM, and storage. No downloads, no installs, no bloat. Just a browser.
 
-## Quick Start
+## How to Install & Run
 
 ```bash
+# 1. Clone the repo
+git clone https://github.com/uvwxe/Benchmark-for-dummies.git
+
+# 2. Go into the project folder
+cd Benchmark-for-dummies
+
+# 3. Install dependencies
 npm install
+
+# 4. Start the dev server
 npm run dev
 ```
 
-Open `http://localhost:3000` in your browser. Click **Start Benchmark**.
+Open **http://localhost:3000** in your browser. Click **Start Benchmark**.
+
+> **Requirements**: A modern browser with WebGL2 support (Chrome, Firefox, Edge). No backend, no database, no sign-up.
 
 ## What It Tests
 
 | Component | What It Measures |
 |-----------|-----------------|
-| **GPU** | WebGL2 geometry instancing with geometric load ramping, timer queries, FPS tracking |
-| **CPU** | Sieve, matrix, SHA-256, sort, and compression tests via Web Workers |
-| **RAM** | Sequential/random read throughput and mixed access patterns |
-| **Storage** | Sequential read/write speeds and random 4K IOPS via the Cache API |
+| **GPU** | WebGL2 geometry instancing with load ramping and FPS tracking |
+| **CPU** | Sieve, matrix, SHA-256, sort, and compression via Web Workers |
+| **RAM** | Sequential and random read throughput |
+| **Storage** | Sequential read/write and random 4K IOPS via Cache API |
 
 ## Features
 
-- **Real-time visualization** — live FPS chart during GPU benchmark
-- **Game compatibility estimates** — 90+ games with FPS predictions based on your scores
-- **Preset durations** — Quick (18s), Standard (45s), Extended (95s)
-- **PWA support** — installable as a desktop app
-- **History tracking** — past results saved to IndexedDB
+- **Live FPS chart** while the GPU benchmark runs
+- **Game estimates** — 90+ titles with predicted FPS based on your scores
+- **3 presets** — Quick (18s), Standard (45s), Extended (95s)
+- **PWA** — installable as a desktop app from the browser
+- **History** — past results saved locally in IndexedDB
+- **Scores & tiers** — see how your rig stacks up (GPU / CPU / RAM / Storage)
 
-## Build
+## Build for Production
 
 ```bash
-npm run build    # outputs to dist/
-npm run preview  # preview the build locally
+npm run build    # builds to dist/
+npm run preview  # preview the production build locally
 ```
 
 ## Tech Stack
 
-- TypeScript
-- Vite
-- WebGL2 (GPU benchmark)
-- Web Workers (CPU/RAM benchmarks)
-- Cache API (Storage benchmark)
-- IndexedDB (history persistence)
+TypeScript + Vite + WebGL2 + Web Workers + Cache API + IndexedDB
 
 ## License
 
