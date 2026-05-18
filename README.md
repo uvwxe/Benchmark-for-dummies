@@ -1,6 +1,7 @@
 # BenchForge
 
 A browser-based PC benchmark that puts your hardware through its paces — GPU, CPU, RAM, and storage. No downloads, no installs, no bloat. Just a browser.
+50% made with DeepSeek v4!
 
 ## How to Install & Run
 
