@@ -1,5 +1,0 @@
-.main { margin-top: var(--nav-height); padding: var(--space-6); max-width: var(--max-width); margin-left: auto; margin-right: auto; }
-.tab-panel { display: none; animation: panelIn 0.3s var(--ease-out); }
-.tab-panel.active { display: block; }
-@keyframes panelIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@media (max-width: 640px) { .main { padding: var(--space-4); } }

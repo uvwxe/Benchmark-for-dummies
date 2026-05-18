@@ -1,0 +1,45 @@
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-in { animation: fadeUp 0.6s var(--ease) both; }
+.animate-in-scale { animation: scaleIn 0.5s var(--ease) both; }
+.animate-in-fast { animation: fadeUp 0.35s var(--ease) both; }
+
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }
+.stagger-7 { animation-delay: 0.35s; }
+.stagger-8 { animation-delay: 0.4s; }
+
+.float { animation: float 4s var(--ease) infinite; }
+.float-fast { animation: float 2.5s var(--ease) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in, .animate-in-scale, .animate-in-fast { animation: none; opacity: 1; transform: none; }
+  .float, .float-fast { animation: none; }
+}

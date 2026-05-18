@@ -3,230 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PC Game Benchmark Tool</title>
+  <title>BenchForge — Measure your machine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Share+Tech+Mono&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#00e5bf" />
-  <meta property="og:title" content="PC Game Benchmark Tool" />
-  <meta property="og:description" content="Measure your hardware. Know your limits. Game with confidence." />
-  <meta property="og:type" content="website" />
-  <meta name="description" content="Free in-browser PC benchmark tool — test GPU, CPU, RAM, and storage performance with game compatibility recommendations." />
-  <script type="module" crossorigin src="./assets/index-BFPSm2bf.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/gpu-detector-DU0pqqUd.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-Xid_7LzJ.css">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#fbfbfd" />
+  <meta name="description" content="BenchForge — Free in-browser PC benchmark." />
+  <link rel="stylesheet" href="/src/ui/style/variables.css" />
+  <link rel="stylesheet" href="/src/ui/style/base.css" />
+  <link rel="stylesheet" href="/src/ui/style/nav.css" />
+  <link rel="stylesheet" href="/src/ui/style/components.css" />
+  <link rel="stylesheet" href="/src/ui/style/animations.css" />
 </head>
 <body>
-<div class="scanlines" aria-hidden="true"></div>
-<div class="noise" aria-hidden="true"></div>
+  <nav class="nav" role="navigation" aria-label="Main">
+    <div class="nav-title">BenchForge</div>
+    <div class="nav-tabs" role="tablist">
+      <button class="nav-tab active" role="tab" data-tab="system" aria-selected="true">System</button>
+      <button class="nav-tab" role="tab" data-tab="benchmark" aria-selected="false">Benchmark</button>
+      <button class="nav-tab" role="tab" data-tab="games" aria-selected="false">Games</button>
+      <button class="nav-tab" role="tab" data-tab="history" aria-selected="false">History</button>
+    </div>
+  </nav>
 
-<div id="app">
-  <header class="hero">
-    <div class="hero-badge">
-      <span class="badge-dot"></span>
-      SYSTEM ANALYSIS SUITE
-    </div>
-    <h1>PC Game Benchmark Tool</h1>
-    <p class="subtitle">Measure your hardware. Know your limits. Game with confidence.</p>
-    <div class="hero-line"></div>
-  </header>
+  <main class="main">
+    <section id="tab-system" class="tab-panel active"></section>
+    <section id="tab-benchmark" class="tab-panel"></section>
+    <section id="tab-games" class="tab-panel"></section>
+    <section id="tab-history" class="tab-panel"></section>
+  </main>
 
-  <div id="hardware-section" class="section hardware-section">
-    <div class="section-header">
-      <span class="section-index">01</span>
-      <h2>Hardware Detection</h2>
-      <span class="section-status" id="hw-status">scanning&hellip;</span>
-    </div>
-    <div id="hardware-info" class="info-grid">
-      <div class="info-card">
-        <div class="card-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
-        </div>
-        <span class="label">CPU</span>
-        <span id="cpu-info" class="value">Detecting&hellip;</span>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5"/><line x1="12" y1="22" x2="12" y2="15.5"/><line x1="12" y1="2" x2="12" y2="8.5"/><line x1="2" y1="8.5" x2="12" y2="12"/><line x1="22" y1="8.5" x2="12" y2="12"/></svg>
-        </div>
-        <span class="label">GPU</span>
-        <span id="gpu-info" class="value">Detecting&hellip;</span>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="10" y1="10" x2="10" y2="14"/><line x1="14" y1="10" x2="14" y2="14"/></svg>
-        </div>
-        <span class="label">RAM</span>
-        <span id="ram-info" class="value">Detecting&hellip;</span>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><line x1="12" y1="0" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="24"/><line x1="0" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="24" y2="12"/></svg>
-        </div>
-        <span class="label">Cores</span>
-        <span id="cores-info" class="value">Detecting&hellip;</span>
-      </div>
-    </div>
-  </div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <div id="benchmark-section" class="section benchmark-section">
-    <div class="section-header">
-      <span class="section-index">02</span>
-      <h2>Run Benchmark</h2>
-      <span class="section-status" id="bench-mode-label">Standard (30s)</span>
-    </div>
-    <div id="benchmark-controls">
-      <div class="preset-selector">
-        <label class="preset-label">Mode:</label>
-        <div class="preset-buttons">
-          <button class="preset-btn" data-preset="quick">Quick (10s)</button>
-          <button class="preset-btn active" data-preset="standard">Standard (30s)</button>
-          <button class="preset-btn" data-preset="extended">Extended (60s)</button>
-        </div>
-      </div>
-      <button id="start-btn" class="btn btn-primary">
-        <span class="btn-content">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,3 20,12 6,21"/></svg>
-          Start Benchmark
-        </span>
-      </button>
-      <button id="reset-btn" class="btn btn-secondary" style="display:none;">
-        <span class="btn-content">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1,4 1,10 7,10"/><path d="M4.5 17.5A9 9 0 1 0 3 12"/></svg>
-          Reset
-        </span>
-      </button>
-    </div>
-    <div id="benchmark-progress" class="progress-container" style="display:none;">
-      <div class="phase-indicators">
-        <div class="phase-dot active" data-phase="gpu"><span class="phase-dot-inner"></span></div>
-        <div class="phase-line"></div>
-        <div class="phase-dot" data-phase="cpu"><span class="phase-dot-inner"></span></div>
-        <div class="phase-line"></div>
-        <div class="phase-dot" data-phase="ram"><span class="phase-dot-inner"></span></div>
-        <div class="phase-line"></div>
-        <div class="phase-dot" data-phase="storage"><span class="phase-dot-inner"></span></div>
-      </div>
-      <div class="phase-labels"><span>GPU</span><span>CPU</span><span>RAM</span><span>Storage</span></div>
-      <div class="progress-track">
-        <div class="progress-bar">
-          <div id="progress-fill" class="progress-fill"></div>
-        </div>
-      </div>
-      <p id="progress-text" class="progress-status">Running benchmark...</p>
-      <canvas id="benchmark-canvas" width="800" height="400"></canvas>
-    </div>
-  </div>
-
-  <div id="results-section" class="section results-section" style="display:none;">
-    <div class="section-header">
-      <span class="section-index">03</span>
-      <h2>Benchmark Results</h2>
-      <span class="section-status">complete</span>
-    </div>
-    <div id="verdict-card" class="verdict-card">
-      <div class="verdict-glow"></div>
-      <div id="verdict-icon" class="verdict-icon"></div>
-      <h3 id="verdict-title">Running...</h3>
-      <p id="verdict-message">Please wait while we analyze your system.</p>
-      <div id="verdict-details" class="verdict-details"></div>
-    </div>
-
-    <div class="results-grid">
-      <div class="result-card">
-        <h4>Average FPS</h4>
-        <p id="avg-fps" class="big-number">--</p>
-        <span class="result-unit">frames/sec</span>
-      </div>
-      <div class="result-card">
-        <h4>5% Low FPS</h4>
-        <p id="low-fps" class="big-number">--</p>
-        <span class="result-unit">worst 5%</span>
-      </div>
-      <div class="result-card">
-        <h4>Recommended Settings</h4>
-        <p id="settings-rec" class="big-text">--</p>
-      </div>
-      <div class="result-card">
-        <h4>Performance Tier</h4>
-        <p id="perf-tier" class="big-text">--</p>
-      </div>
-    </div>
-
-    <div id="fps-chart-container" class="chart-container">
-      <div class="chart-header">
-        <h4>FPS Over Time</h4>
-        <span class="chart-legend">
-          <span class="legend-dot target"></span> 60 FPS target
-        </span>
-      </div>
-      <canvas id="fps-chart" width="800" height="250"></canvas>
-    </div>
-
-    <div class="result-actions">
-      <button id="export-btn" class="btn btn-secondary">
-        <span class="btn-content">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          Export JSON
-        </span>
-      </button>
-      <button id="save-image-btn" class="btn btn-secondary">
-        <span class="btn-content">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          Save Result Card
-        </span>
-      </button>
-      <button id="share-btn" class="btn btn-secondary">
-        <span class="btn-content">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          Share Results
-        </span>
-      </button>
-      <button id="run-again-btn" class="btn btn-primary">
-        <span class="btn-content">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,3 20,12 6,21"/></svg>
-          Run Again
-        </span>
-      </button>
-    </div>
-  </div>
-
-  <div id="game-recommendation-section" class="section game-section" style="display:none;">
-    <div class="section-header">
-      <span class="section-index">04</span>
-      <h2>Game Recommendations</h2>
-      <span class="section-status">search</span>
-    </div>
-    <div class="game-search">
-      <input id="game-input" type="text" placeholder="Enter a game name (e.g., Cyberpunk 2077, Elden Ring, Valorant...)" class="game-input" />
-      <button id="game-search-btn" class="btn btn-primary">
-        <span class="btn-content">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          Check Compatibility
-        </span>
-      </button>
-    </div>
-    <div id="game-rec-content" class="game-rec-content"></div>
-    <div id="game-rec-settings" class="game-rec-settings"></div>
-  </div>
-
-  <div id="history-section" class="section history-section" style="display:none;">
-    <div class="section-header">
-      <span class="section-index">05</span>
-      <h2>Benchmark History</h2>
-      <div class="section-header-actions">
-        <button id="compare-btn" class="btn btn-secondary" disabled><span class="btn-content">Compare Selected</span></button>
-        <button id="clear-history-btn" class="btn btn-danger"><span class="btn-content">Clear History</span></button>
-      </div>
-    </div>
-    <div id="history-list" class="history-list"></div>
-    <div id="comparison-panel" class="comparison-panel" style="display:none;"></div>
-  </div>
-
-  <footer>
-    <p>Results may vary based on background processes and thermal conditions. Close other applications for best results.</p>
-  </footer>
-</div>
+  <script type="module" src="/src/ui/app.ts"></script>
 </body>
 </html>

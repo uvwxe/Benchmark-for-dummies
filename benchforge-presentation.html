@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BenchForge — Know What Your PC Can Handle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+/* ===========================================
+   VIEWPORT FITTING: MANDATORY BASE STYLES
+   =========================================== */
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+.slide {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-height: 100%;
+    overflow: hidden;
+    padding: var(--slide-padding);
+}
+
+:root {
+    --title-size: clamp(1.5rem, 5vw, 4rem);
+    --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+    --h3-size: clamp(1rem, 2.5vw, 1.75rem);
+    --body-size: clamp(0.75rem, 1.5vw, 1.125rem);
+    --small-size: clamp(0.65rem, 1vw, 0.875rem);
+
+    --slide-padding: clamp(1rem, 4vw, 4rem);
+    --content-gap: clamp(0.5rem, 2vw, 2rem);
+    --element-gap: clamp(0.25rem, 1vw, 1rem);
+
+    /* Dark Botanical palette */
+    --bg-deep: #1a1410;
+    --bg-warm: #faf6f0;
+    --accent-blush: #e8c4b8;
+    --accent-gold: #c8a45c;
+    --accent-terra: #b8644a;
+    --text-primary: #1a1410;
+    --text-inverse: #faf6f0;
+    --text-muted: #8a7e74;
+    --rule-color: rgba(200, 164, 92, 0.3);
+}
+
+.card, .container, .content-box {
+    max-width: min(90vw, 1000px);
+    max-height: min(80vh, 700px);
+}
+
+.feature-list, .bullet-list {
+    gap: clamp(0.4rem, 1vh, 1rem);
+}
+
+.feature-list li, .bullet-list li {
+    font-size: var(--body-size);
+    line-height: 1.4;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+img, .image-container {
+    max-width: 100%;
+    max-height: min(50vh, 400px);
+    object-fit: contain;
+}
+
+@media (max-height: 700px) {
+    :root {
+        --slide-padding: clamp(0.75rem, 3vw, 2rem);
+        --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+        --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+        --h2-size: clamp(1rem, 3vw, 1.75rem);
+    }
+}
+
+@media (max-height: 600px) {
+    :root {
+        --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+        --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+        --title-size: clamp(1.1rem, 4vw, 2rem);
+        --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+    }
+
+    .nav-dots, .keyboard-hint, .decorative {
+        display: none;
+    }
+}
+
+@media (max-height: 500px) {
+    :root {
+        --slide-padding: clamp(0.4rem, 2vw, 1rem);
+        --title-size: clamp(1rem, 3.5vw, 1.5rem);
+        --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+        --body-size: clamp(0.65rem, 1vw, 0.85rem);
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --title-size: clamp(1.25rem, 7vw, 2.5rem);
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* ===========================================
+   DARK BOTANICAL THEME
+   =========================================== */
+
+body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-inverse);
+}
+
+.slide {
+    background: var(--bg-deep);
+}
+
+/* Dark slides */
+.slide-dark {
+    background: var(--bg-deep);
+    color: var(--text-inverse);
+}
+
+/* Light card slides */
+.slide-light {
+    background: var(--bg-warm);
+    color: var(--text-primary);
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant', serif;
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0;
+}
+
+h1 { font-size: var(--title-size); }
+h2 { font-size: var(--h2-size); }
+h3 { font-size: var(--h3-size); }
+
+p {
+    margin: 0;
+    font-size: var(--body-size);
+    line-height: 1.55;
+    color: inherit;
+}
+
+/* Rules (thin gold lines) */
+.rule {
+    width: clamp(40px, 8vw, 80px);
+    height: 1px;
+    background: var(--accent-gold);
+    opacity: 0.6;
+}
+
+.rule-full {
+    width: 100%;
+    max-width: min(60vw, 400px);
+    height: 1px;
+    background: var(--rule-color);
+}
+
+/* Blurred abstract circles */
+.blur-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.blur-orb-1 {
+    width: clamp(200px, 40vw, 500px);
+    height: clamp(200px, 40vw, 500px);
+    background: var(--accent-blush);
+    top: -10%;
+    right: -5%;
+}
+
+.blur-orb-2 {
+    width: clamp(150px, 30vw, 400px);
+    height: clamp(150px, 30vw, 400px);
+    background: var(--accent-gold);
+    bottom: -15%;
+    left: -8%;
+}
+
+.blur-orb-3 {
+    width: clamp(100px, 20vw, 300px);
+    height: clamp(100px, 20vw, 300px);
+    background: var(--accent-terra);
+    top: 40%;
+    right: 10%;
+}
+
+/* Title slide */
+.title-slide {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.title-tag {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 400;
+    font-size: var(--small-size);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: clamp(0.5rem, 2vh, 2rem);
+}
+
+.title-heading {
+    margin-bottom: clamp(0.5rem, 2vh, 1.5rem);
+}
+
+.title-sub {
+    font-family: 'Cormorant', serif;
+    font-style: italic;
+    font-size: var(--h3-size);
+    color: var(--text-muted);
+    max-width: min(80vw, 600px);
+}
+
+/* Section number */
+.section-num {
+    font-family: 'Cormorant', serif;
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 700;
+    color: rgba(200, 164, 92, 0.08);
+    position: absolute;
+    top: clamp(0rem, 2vh, 2rem);
+    right: clamp(1rem, 4vw, 4rem);
+    line-height: 1;
+    pointer-events: none;
+}
+
+/* Feature cards */
+.feature-card {
+    background: rgba(250, 246, 240, 0.04);
+    border: 1px solid rgba(200, 164, 92, 0.15);
+    border-radius: clamp(6px, 1vw, 12px);
+    padding: clamp(1rem, 2vw, 2rem);
+    text-align: center;
+    transition: border-color 0.4s ease;
+}
+
+.feature-card:hover {
+    border-color: rgba(200, 164, 92, 0.4);
+}
+
+.feature-icon {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: clamp(0.5rem, 1vh, 1rem);
+    display: block;
+}
+
+.feature-card h3 {
+    margin-bottom: clamp(0.3rem, 0.5vh, 0.75rem);
+}
+
+.feature-card p {
+    color: var(--text-muted);
+    font-size: var(--small-size);
+}
+
+/* Step number */
+.step-num {
+    font-family: 'Cormorant', serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    color: var(--accent-gold);
+    line-height: 1;
+}
+
+/* CTA button */
+.cta-btn {
+    display: inline-block;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: var(--body-size);
+    font-weight: 500;
+    color: var(--bg-deep);
+    background: var(--accent-gold);
+    border: none;
+    padding: clamp(0.6rem, 1.5vh, 1rem) clamp(1.5rem, 4vw, 3rem);
+    border-radius: clamp(4px, 0.5vw, 8px);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s ease, transform 0.2s ease;
+    letter-spacing: 0.02em;
+}
+
+.cta-btn:hover {
+    background: #d4b36e;
+    transform: translateY(-1px);
+}
+
+/* Two-column layout */
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1rem, 3vw, 3rem);
+    align-items: center;
+}
+
+.split-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 800px) {
+    .split-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .split {
+        grid-template-columns: 1fr;
+        gap: clamp(0.5rem, 2vh, 1.5rem);
+    }
+}
+
+/* Test pill labels */
+.pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(0.4rem, 1vw, 0.75rem);
+}
+
+.pill {
+    background: rgba(200, 164, 92, 0.1);
+    border: 1px solid rgba(200, 164, 92, 0.2);
+    color: var(--accent-gold);
+    padding: clamp(0.3rem, 0.8vh, 0.6rem) clamp(0.8rem, 2vw, 1.5rem);
+    border-radius: 100px;
+    font-size: var(--small-size);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Progress dots */
+.nav-dots {
+    position: fixed;
+    right: clamp(0.5rem, 2vw, 1.5rem);
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.4rem, 1vh, 0.75rem);
+    z-index: 100;
+}
+
+.nav-dot {
+    width: clamp(6px, 0.8vw, 10px);
+    height: clamp(6px, 0.8vw, 10px);
+    border-radius: 50%;
+    background: rgba(250, 246, 240, 0.2);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.nav-dot.active {
+    background: var(--accent-gold);
+    transform: scale(1.4);
+}
+
+.nav-dot.light-dot {
+    background: rgba(26, 20, 16, 0.15);
+}
+
+.nav-dot.light-dot.active {
+    background: var(--accent-terra);
+}
+
+/* Keyboard hint */
+.keyboard-hint {
+    position: fixed;
+    bottom: clamp(0.5rem, 2vh, 1.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: var(--small-size);
+    color: var(--text-muted);
+    opacity: 0.6;
+    z-index: 100;
+}
+
+/* Reveal animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* Stats counter style */
+.stat-big {
+    font-family: 'Cormorant', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    color: var(--accent-gold);
+    line-height: 1;
+}
+
+/* Focus area on light slides */
+.focus-box {
+    background: rgba(26, 20, 16, 0.03);
+    border: 1px solid rgba(200, 164, 92, 0.2);
+    border-radius: clamp(8px, 1.5vw, 16px);
+    padding: clamp(1rem, 2vw, 2.5rem);
+}
+
+/* Footer slide */
+.footer-slide {
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    gap: var(--content-gap);
+}
+
+/* ===========================================
+   JS - Presentation Controller
+   =========================================== */
+</style>
+</head>
+<body>
+
+<nav class="nav-dots" aria-label="Slide navigation">
+    <button class="nav-dot active" data-index="0" aria-label="Slide 1"></button>
+    <button class="nav-dot" data-index="1" aria-label="Slide 2"></button>
+    <button class="nav-dot" data-index="2" aria-label="Slide 3"></button>
+    <button class="nav-dot" data-index="3" aria-label="Slide 4"></button>
+    <button class="nav-dot" data-index="4" aria-label="Slide 5"></button>
+    <button class="nav-dot" data-index="5" aria-label="Slide 6"></button>
+    <button class="nav-dot" data-index="6" aria-label="Slide 7"></button>
+</nav>
+
+<span class="keyboard-hint" aria-hidden="true">&larr; &rarr; or scroll to navigate</span>
+
+<main>
+    <!-- SLIDE 1: Title -->
+    <section class="slide slide-dark title-slide">
+        <div class="blur-orb blur-orb-1" aria-hidden="true"></div>
+        <div class="blur-orb blur-orb-2" aria-hidden="true"></div>
+        <div class="slide-content" style="align-items:center; text-align:center; gap:var(--content-gap);">
+            <span class="title-tag reveal">Free In-Browser Benchmark</span>
+            <h1 class="title-heading reveal reveal-delay-1" style="font-size:clamp(2.5rem, 7vw, 5rem);">BenchForge</h1>
+            <div class="rule reveal reveal-delay-2"></div>
+            <p class="title-sub reveal reveal-delay-2">Measure your hardware. Know your limits.<br/>Game with confidence.</p>
+            <div style="margin-top:clamp(0.5rem, 2vh, 1.5rem);" class="reveal reveal-delay-3">
+                <span style="font-size:var(--small-size); color:var(--text-muted);">No install. No sign-up. Just your browser.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 2: Problem -->
+    <section class="slide slide-dark">
+        <div class="blur-orb blur-orb-3" aria-hidden="true"></div>
+        <span class="section-num">01</span>
+        <div class="slide-content" style="gap:var(--content-gap);">
+            <span class="title-tag reveal">The Problem</span>
+            <h2 class="reveal reveal-delay-1">Not sure if your PC can<br/>run that game?</h2>
+            <div class="rule reveal reveal-delay-2"></div>
+            <p class="reveal reveal-delay-2" style="color:var(--text-muted); max-width:min(80vw, 550px);">
+                You see a game on Steam. Minimum specs look like alphabet soup.
+                You buy it anyway. It runs at 12 FPS. You refund. We've all been there.
+            </p>
+            <p class="reveal reveal-delay-3" style="color:var(--accent-gold); font-weight:500;">
+                There's a better way.
+            </p>
+        </div>
+    </section>
+
+    <!-- SLIDE 3: How It Works -->
+    <section class="slide slide-light">
+        <span class="section-num" style="color:rgba(184,100,74,0.06);">02</span>
+        <div class="slide-content" style="gap:var(--content-gap);">
+            <span class="title-tag reveal" style="color:var(--accent-terra);">How It Works</span>
+            <h2 class="reveal reveal-delay-1">Three simple steps</h2>
+            <div class="rule reveal reveal-delay-2" style="background:var(--accent-terra);"></div>
+            <div class="split split-3 reveal reveal-delay-3" style="margin-top:clamp(0.5rem, 1vh, 1rem);">
+                <div class="focus-box" style="text-align:center;">
+                    <span class="step-num">1</span>
+                    <h3>Press Start</h3>
+                    <p style="color:var(--text-muted);">One click runs everything. No confusing settings. No tech knowledge needed.</p>
+                </div>
+                <div class="focus-box" style="text-align:center;">
+                    <span class="step-num">2</span>
+                    <h3>Watch It Run</h3>
+                    <p style="color:var(--text-muted);">GPU, CPU, RAM, and storage tested in ~30 seconds. See live progress as it works.</p>
+                </div>
+                <div class="focus-box" style="text-align:center;">
+                    <span class="step-num">3</span>
+                    <h3>Get Your Score</h3>
+                    <p style="color:var(--text-muted);">A single number that tells you where your PC stands — and what games you can play.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 4: What Gets Tested -->
+    <section class="slide slide-dark">
+        <div class="blur-orb blur-orb-1" aria-hidden="true"></div>
+        <span class="section-num">03</span>
+        <div class="slide-content" style="gap:var(--content-gap);">
+            <span class="title-tag reveal">The Tests</span>
+            <h2 class="reveal reveal-delay-1">What we measure</h2>
+            <div class="rule reveal reveal-delay-2"></div>
+            <p class="reveal reveal-delay-2" style="color:var(--text-muted); max-width:min(80vw, 500px);">
+                Four benchmarks that tell the full story of your PC's performance.
+            </p>
+            <div class="pill-row reveal reveal-delay-3">
+                <span class="pill">&#9670; GPU &mdash; Graphics Power</span>
+                <span class="pill">&#9670; CPU &mdash; Processing Speed</span>
+                <span class="pill">&#9670; RAM &mdash; Memory Throughput</span>
+                <span class="pill">&#9670; Storage &mdash; Read/Write Speed</span>
+            </div>
+            <p class="reveal reveal-delay-4" style="color:var(--text-muted); font-size:var(--small-size); max-width:min(80vw, 500px);">
+                Each test pushes your hardware to its limit. The result? A single composite score from 0 to 10,000 &mdash; and a tier that tells you exactly where you stand.
+            </p>
+        </div>
+    </section>
+
+    <!-- SLIDE 5: Game Compatibility -->
+    <section class="slide slide-light">
+        <span class="section-num" style="color:rgba(184,100,74,0.06);">04</span>
+        <div class="slide-content" style="gap:var(--content-gap);">
+            <span class="title-tag reveal" style="color:var(--accent-terra);">Game Check</span>
+            <h2 class="reveal reveal-delay-1">Find out what you can play</h2>
+            <div class="rule reveal reveal-delay-2" style="background:var(--accent-terra);"></div>
+            <p class="reveal reveal-delay-2" style="color:var(--text-muted); max-width:min(80vw, 550px);">
+                Type any game name. BenchForge checks it against 80+ titles and tells you:
+            </p>
+            <div class="reveal reveal-delay-3" style="display:flex; flex-direction:column; gap:clamp(0.4rem, 1vh, 0.75rem); margin-top:clamp(0.25rem, 0.5vh, 0.5rem);">
+                <div class="focus-box" style="display:flex; align-items:center; gap:clamp(0.5rem, 1vw, 1rem);">
+                    <span style="font-size:clamp(1.25rem, 2vw, 1.75rem);">&#10003;</span>
+                    <div><strong>Can you run it?</strong><br/><span style="color:var(--text-muted); font-size:var(--small-size);">Yes / No / Barely &mdash; clear answer, no guesswork.</span></div>
+                </div>
+                <div class="focus-box" style="display:flex; align-items:center; gap:clamp(0.5rem, 1vw, 1rem);">
+                    <span style="font-size:clamp(1.25rem, 2vw, 1.75rem);">&#9889;</span>
+                    <div><strong>Expected FPS</strong><br/><span style="color:var(--text-muted); font-size:var(--small-size);">See the framerate you'd get at Low, Medium, High, and Ultra settings.</span></div>
+                </div>
+                <div class="focus-box" style="display:flex; align-items:center; gap:clamp(0.5rem, 1vw, 1rem);">
+                    <span style="font-size:clamp(1.25rem, 2vw, 1.75rem);">&#9733;</span>
+                    <div><strong>Recommended settings</strong><br/><span style="color:var(--text-muted); font-size:var(--small-size);">One-click suggestion for the best balance of looks and performance.</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 6: History & Share -->
+    <section class="slide slide-dark">
+        <div class="blur-orb blur-orb-2" aria-hidden="true"></div>
+        <span class="section-num">05</span>
+        <div class="slide-content" style="gap:var(--content-gap);">
+            <span class="title-tag reveal">Track & Share</span>
+            <h2 class="reveal reveal-delay-1">Your results, saved</h2>
+            <div class="rule reveal reveal-delay-2"></div>
+            <div class="split reveal reveal-delay-3" style="margin-top:clamp(0.5rem, 1vh, 1rem);">
+                <div class="focus-box">
+                    <h3 style="color:var(--accent-gold);">&#128337; History</h3>
+                    <p style="color:var(--text-muted); font-size:var(--small-size);">
+                        Every benchmark is saved automatically. Compare past runs. See if that new GPU actually helped. Track your PC's health over time.
+                    </p>
+                </div>
+                <div class="focus-box">
+                    <h3 style="color:var(--accent-gold);">&#128279; Share</h3>
+                    <p style="color:var(--text-muted); font-size:var(--small-size);">
+                        Export your results as JSON. Save a result card as an image. Share your score with friends. Prove your rig is the fastest.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 7: CTA -->
+    <section class="slide slide-dark footer-slide">
+        <div class="blur-orb blur-orb-1" aria-hidden="true"></div>
+        <div class="blur-orb blur-orb-3" aria-hidden="true"></div>
+        <div class="slide-content" style="align-items:center; text-align:center; gap:var(--content-gap);">
+            <span class="title-tag reveal">Ready?</span>
+            <h2 class="reveal reveal-delay-1" style="font-size:clamp(2rem, 6vw, 4rem);">Test your PC now</h2>
+            <div class="rule reveal reveal-delay-2"></div>
+            <p class="reveal reveal-delay-2" style="color:var(--text-muted);">It takes 30 seconds. It's free. No install.</p>
+            <div class="reveal reveal-delay-3" style="margin-top:clamp(0.5rem, 1vh, 1rem);">
+                <span class="cta-btn" role="button" tabindex="0" onclick="alert('Open BenchForge at http://localhost:3000')">Run BenchForge &rarr;</span>
+            </div>
+            <p class="reveal reveal-delay-4" style="color:var(--text-muted); font-size:var(--small-size); font-style:italic;">
+                Measure your hardware. Know your limits. Game with confidence.
+            </p>
+        </div>
+    </section>
+</main>
+
+<script>
+/* Presentation Controller */
+class Presentation {
+    constructor() {
+        this.slides = document.querySelectorAll('.slide');
+        this.dots = document.querySelectorAll('.nav-dot');
+        this.current = 0;
+        this.total = this.slides.length;
+        this.scrolling = false;
+        this.touchStartY = 0;
+        this.init();
+    }
+
+    init() {
+        /* Intersection Observer for reveal animations */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.reveal').forEach(el => {
+                        el.classList.add('visible');
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+
+        this.slides.forEach(slide => observer.observe(slide));
+
+        /* Keyboard navigation */
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+                e.preventDefault();
+                this.next();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                this.prev();
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                this.goTo(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                this.goTo(this.total - 1);
+            }
+        });
+
+        /* Wheel navigation with debounce */
+        let wheelTimer;
+        document.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            clearTimeout(wheelTimer);
+            wheelTimer = setTimeout(() => {
+                if (e.deltaY > 30) this.next();
+                else if (e.deltaY < -30) this.prev();
+            }, 50);
+        }, { passive: false });
+
+        /* Touch navigation */
+        document.addEventListener('touchstart', (e) => {
+            this.touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+            const diff = this.touchStartY - e.changedTouches[0].clientY;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) this.next();
+                else this.prev();
+            }
+        });
+
+        /* Dot click navigation */
+        this.dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                this.goTo(parseInt(dot.dataset.index));
+            });
+        });
+
+        /* Update dots on scroll snap */
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const idx = Array.from(this.slides).indexOf(entry.target);
+                    if (idx >= 0) this.updateDots(idx);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        this.slides.forEach(slide => scrollObserver.observe(slide));
+    }
+
+    goTo(index) {
+        if (index < 0 || index >= this.total) return;
+        this.slides[index].scrollIntoView({ behavior: 'smooth' });
+        this.updateDots(index);
+    }
+
+    next() {
+        if (this.current < this.total - 1) this.goTo(this.current + 1);
+    }
+
+    prev() {
+        if (this.current > 0) this.goTo(this.current - 1);
+    }
+
+    updateDots(index) {
+        this.current = index;
+        this.dots.forEach(d => d.classList.remove('active'));
+        const activeDot = document.querySelector(`.nav-dot[data-index="${index}"]`);
+        if (activeDot) activeDot.classList.add('active');
+
+        /* Update dot theme for light slides */
+        const isLight = this.slides[index].classList.contains('slide-light');
+        this.dots.forEach(d => {
+            if (isLight) d.classList.add('light-dot');
+            else d.classList.remove('light-dot');
+        });
+    }
+}
+
+new Presentation();
+</script>
+
+</body>
+</html>
